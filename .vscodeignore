@@ -13,3 +13,13 @@ out/test/**
 tsconfig.json
 package-lock.json
 *.vsix
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/**
+.claude/**
+.codex/**
+.agents/**
+.opencode/**
+.copilot/**
+.aider*

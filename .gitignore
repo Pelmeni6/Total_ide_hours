@@ -4,3 +4,19 @@ out/
 .vscode-test/
 .preview/
 *.log
+
+# Local agent and tooling files
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.claude/
+.codex/
+.agents/
+.opencode/
+.copilot/
+.aider*
+
+# OS metadata
+.DS_Store
+Thumbs.db

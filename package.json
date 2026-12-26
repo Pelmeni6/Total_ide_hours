@@ -5,6 +5,14 @@
     "version": "0.1.0",
     "publisher": "local",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Pelmeni6/Total_ide_hours.git"
+    },
+    "bugs": {
+        "url": "https://github.com/Pelmeni6/Total_ide_hours/issues"
+    },
+    "homepage": "https://github.com/Pelmeni6/Total_ide_hours#readme",
     "engines": {
         "vscode": "^1.90.0"
     },
