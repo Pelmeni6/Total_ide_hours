@@ -4,7 +4,6 @@
     "description": "%description%",
     "version": "0.1.0",
     "publisher": "Pelmeni6",
-    "icon": "media/icon.png",
     "license": "MIT",
     "repository": {
         "type": "git",
