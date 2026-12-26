@@ -1,46 +1,46 @@
 # Time in IDE
 
-**Локальный учёт времени, проведённого в VS Code.** Общее время, завершённые сессии, текущая live-сессия и их количество — без сети, телеметрии и облака.
+**Local time tracking for VS Code.** Total time in the IDE, completed sessions, the current live session and their counts — with no network, telemetry or cloud.
 
-## Возможности
+## Features
 
-- **Total time in IDE** — крупный счётчик общего времени в панели Activity Bar.
-- **Completed** — суммарное время завершённых сессий и их количество.
-- **This session** — live-длительность текущего окна; обновляется примерно раз в секунду, пока панель открыта.
-- **Status Bar Item** с общей суммой — клик открывает и фокусирует панель.
-- **Команда** `Time in IDE: Open Time in IDE Panel` в Command Palette.
-- **Несколько окон** — время считается как объединение интервалов, пересечения не удваиваются.
-- **Восстановление после сбоя** — heartbeat каждые ~15 секунд; после краша учитывается время только до последнего сохранённого `lastSeenAt`.
-- **Темы и языки** — только переменные VS Code (`--vscode-*`), английский по умолчанию и русская локализация.
-- **Приватность** — никаких сетевых запросов, аккаунтов и телеметрии; все данные остаются на компьютере.
+- **Total time in IDE** — a large total-time counter in the Activity Bar panel.
+- **Completed** — total time of finished sessions and their count.
+- **This session** — live duration of the current window; updates about once per second while the panel is open.
+- **Status Bar Item** with the total time — click it to open and focus the panel.
+- **Command** `Time in IDE: Open Time in IDE Panel` in the Command Palette.
+- **Multiple windows** — time is counted as a union of intervals, so overlaps are not double-counted.
+- **Crash recovery** — a heartbeat every ~15 seconds; after a crash, time is counted only up to the last saved `lastSeenAt`.
+- **Themes and languages** — only VS Code CSS variables (`--vscode-*`), English by default with Russian localization.
+- **Privacy** — no network requests, accounts or telemetry; all data stays on your machine.
 
-## Установка
+## Installation
 
-### Из VS Code Marketplace
+### From the VS Code Marketplace
 
-Найдите расширение **Time in IDE** на вкладке Extensions или установите из командной строки:
+Search for **Time in IDE** on the Extensions view or install from the command line:
 
 ```powershell
 code --install-extension Pelmeni6.total-ide-hours
 ```
 
-Страница расширения: [marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours](https://marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours).
+Extension page: [marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours](https://marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours).
 
-### Из файла VSIX
+### From a VSIX file
 
-Готовый файл: `total-ide-hours-0.1.0.vsix`.
+Ready-to-install file: `total-ide-hours-0.1.0.vsix`.
 
 ```powershell
 code --install-extension total-ide-hours-0.1.0.vsix
 ```
 
-Или в VS Code: **Extensions → `…` → Install from VSIX…** и выбрать файл. После установки перезапустите VS Code.
+Or in VS Code: **Extensions → `…` → Install from VSIX…** and pick the file. Reload VS Code after installation.
 
-Расширение активируется по `onStartupFinished`, поэтому учёт начинается сразу при запуске, даже если панель не открыта. Фокус при этом не перехватывается.
+The extension activates on `onStartupFinished`, so tracking starts as soon as VS Code starts, even if the panel is not open. It never steals focus.
 
-### Сборка из исходников
+### Build from source
 
-Нужны Node.js 20+, npm и VS Code 1.90+.
+Requires Node.js 20+, npm and VS Code 1.90+.
 
 ```powershell
 npm install
@@ -49,46 +49,46 @@ npm test
 npm run package
 ```
 
-## Использование
+## Usage
 
-- **Activity Bar** → иконка часов → панель **Time in IDE**.
-- **Status Bar** → клик по `$(clock) X.Yh` открывает панель.
+- **Activity Bar** → clock icon → **Time in IDE** panel.
+- **Status Bar** → click `$(clock) X.Yh` to open the panel.
 - **Command Palette** (`Ctrl+Shift+P`) → `Time in IDE: Open Time in IDE Panel`.
 
-В панели отображаются:
+The panel shows:
 
-| Блок | Что показывает |
+| Section | What it displays |
 | --- | --- |
-| Total time in IDE | Общее время и количество сессий |
-| Live | Текущее окно активно прямо сейчас |
-| Completed | Время завершённых сессий и их количество |
-| This session | Длительность текущего окна |
+| Total time in IDE | Total time and the number of sessions |
+| Live | The current window is active right now |
+| Completed | Time of finished sessions and their count |
+| This session | Duration of the current window |
 
-## Как считается время
+## How time is counted
 
-- Время идёт, пока открыто хотя бы одно окно VS Code. Фокус и простой не вычитаются.
-- Время между запусками не учитывается: учитываются только интервалы сессий, разрывы между ними не суммируются.
-- Сессия окна хранится как `{ id, startedAt, lastSeenAt }`; `lastSeenAt` обновляется heartbeat примерно каждые 15 секунд.
-- При штатном закрытии окна или деактивации расширения сессия фиксируется в истории.
-- После краша сессия восстанавливается только до последнего `lastSeenAt`: время после последнего heartbeat и простой до следующего запуска не добавляются.
-- Живые окна не финализируют чужие сессии: осиротевшей считается только сессия, процесс которой завершился или heartbeat которой устарел.
-- Если системные часы идут назад, `lastSeenAt` не уменьшается, а активное время не становится отрицательным.
-- При переполнении значения ограничиваются `Number.MAX_SAFE_INTEGER`.
+- Time runs while at least one VS Code window is open. Focus and idle time are not subtracted.
+- Time between launches is not counted: only session intervals are summed, gaps between them are ignored.
+- A window session is stored as `{ id, startedAt, lastSeenAt }`; `lastSeenAt` is refreshed by a heartbeat roughly every 15 seconds.
+- On a normal window close or extension deactivation, the session is finalized into history.
+- After a crash, a session is restored only up to the last `lastSeenAt`: time after the last heartbeat and idle time until the next launch are not added.
+- Live windows never finalize other windows' sessions: a session is considered orphaned only when its owning process is gone or its heartbeat is stale.
+- If the system clock goes backwards, `lastSeenAt` never decreases and active time never becomes negative.
+- On overflow, values are capped at `Number.MAX_SAFE_INTEGER`.
 
-### Форматы
+### Formats
 
-| Величина | Примеры |
+| Value | Examples |
 | --- | --- |
 | Total | `—`, `0h`, `<0.1h`, `1.5h` |
 | Completed | `—`, `0m`, `<1m`, `42m`, `2h`, `1h 30m` |
 | This session | `—`, `0s`, `<1s`, `45s`, `2m 5s`, `12m`, `3h`, `1h 30m` |
-| Количество | `0 sessions`, `1 session`, `3 sessions` / `0 сессий`, `1 сессия`, `3 сессии` |
+| Count | `0 sessions`, `1 session`, `3 sessions` / `0 сессий`, `1 сессия`, `3 сессии` |
 
-Пустая или нулевая история выглядит аккуратно: `0h`, `0m`, `0s`, `1 session`, без `NaN` и `undefined`.
+An empty or zero history renders cleanly: `0h`, `0m`, `0s`, `1 session`, with no `NaN` or `undefined`.
 
-## Хранение данных
+## Data storage
 
-Все данные лежат в `context.globalStorageUri` — глобальной папке расширения:
+All data lives in `context.globalStorageUri` — the extension's global storage folder:
 
 - **Windows:** `%APPDATA%\Code\User\globalStorage\Pelmeni6.total-ide-hours\`
 - **Linux:** `~/.config/Code/User/globalStorage/Pelmeni6.total-ide-hours/`
@@ -96,57 +96,57 @@ npm run package
 
 ```text
 Pelmeni6.total-ide-hours/
-├── history.json          # завершённые сессии: { version, sessions: [{ id, startedAt, lastSeenAt }] }
+├── history.json          # completed sessions: { version, sessions: [{ id, startedAt, lastSeenAt }] }
 ├── active/
-│   └── <session-id>.json # живая сессия окна: { id, startedAt, lastSeenAt, pid }
-└── .lock/                # кратковременная блокировка записи history.json
+│   └── <session-id>.json # live window session: { id, startedAt, lastSeenAt, pid }
+└── .lock/                # short-lived lock for writing history.json
 ```
 
-- Запись истории идёт под межпроцессной блокировкой: одновременное завершение нескольких окон не теряет сессии.
-- Файлы заменяются атомарно через временный файл и `rename`.
-- Повреждённый `history.json` не ломает расширение: перед перезаписью сохраняется резервная копия `history.corrupt-*.json`.
-- Битые элементы истории отбрасываются; дубликаты с `id` объединяются по `id`, записи без `id` — по сигнатуре `start|end|explicitMs`.
-- Для ручного сброса статистики закройте все окна VS Code и удалите папку `Pelmeni6.total-ide-hours`.
+- History writes are guarded by a cross-process lock, so several windows finishing at the same time never lose sessions.
+- Files are replaced atomically through a temporary file and `rename`.
+- A corrupted `history.json` never breaks the extension: a backup `history.corrupt-*.json` is kept before rewriting it.
+- Broken history entries are dropped; duplicates with an `id` are merged by `id`, entries without an `id` by the `start|end|explicitMs` signature.
+- To reset statistics manually, close all VS Code windows and delete the `Pelmeni6.total-ide-hours` folder.
 
-## Ограничения
+## Limitations
 
-- Время считается по настенным часам, пока открыто окно: сон компьютера и блокировка экрана при открытом VS Code входят в время.
-- При аварийном завершении теряется до ~15 секунд после последнего heartbeat; простой до следующего запуска не учитывается.
-- «This session» показывает текущее окно; Total и Completed учитывают объединение интервалов всех окон.
-- Нет синхронизации между машинами, экспорта и графиков.
-- Виртуальные рабочие области не поддерживаются (нужна локальная папка хранилища); недоверенные рабочие области поддерживаются.
-- В рантайме нет внешних зависимостей — только dev-зависимости для сборки, тестов и упаковки.
+- Time is measured by wall clock while a window is open: computer sleep or a locked screen with VS Code running count as IDE time.
+- After an abnormal termination, up to ~15 seconds since the last heartbeat are lost; idle time until the next launch is not counted.
+- "This session" shows the current window; Total and Completed use the union of intervals across all windows.
+- No cross-machine sync, export or charts.
+- Virtual workspaces are not supported (a local storage folder is required); untrusted workspaces are supported.
+- There are no runtime dependencies — only dev dependencies for building, testing and packaging.
 
-## Разработка
+## Development
 
-| Скрипт | Назначение |
+| Script | Purpose |
 | --- | --- |
-| `npm run compile` | Компиляция TypeScript в `out/` |
-| `npm run watch` | Инкрементальная компиляция |
-| `npm test` | Компиляция и unit-тесты (`node --test`) |
-| `npm run test:integration` | Интеграционный тест в VS Code через `@vscode/test-electron` |
-| `npm run package` | Сборка VSIX (`vsce package --no-dependencies`) |
+| `npm run compile` | Compile TypeScript into `out/` |
+| `npm run watch` | Incremental compilation |
+| `npm test` | Compile and run unit tests (`node --test`) |
+| `npm run test:integration` | Integration test in VS Code via `@vscode/test-electron` |
+| `npm run package` | Build the VSIX (`vsce package --no-dependencies`) |
 
-Структура проекта:
+Project layout:
 
-- `src/model.ts` — чистый модуль без VS Code API: нормализация, дедупликация, объединение интервалов, форматирование.
-- `src/store.ts` — локальное хранилище: heartbeat, восстановление, блокировки, атомарная запись.
-- `src/webview.ts` — генерация HTML панели: CSP, экранирование, состояние.
-- `src/extension.ts` — активация, Status Bar, Webview View, команда, `deactivate()`.
-- `media/` — `main.css`, `main.js`, иконка Activity Bar.
-- `test/` — unit-тесты и интеграционный тест.
+- `src/model.ts` — pure module with no VS Code API: normalization, deduplication, interval union, formatting.
+- `src/store.ts` — local storage: heartbeat, recovery, locks, atomic writes.
+- `src/webview.ts` — panel HTML generation: CSP, escaping, state.
+- `src/extension.ts` — activation, Status Bar, Webview View, command, `deactivate()`.
+- `media/` — `main.css`, `main.js`, Activity Bar icon.
+- `test/` — unit tests and the integration test.
 
-Тесты покрывают форматы, единицы измерения, пустую и повреждённую историю, `NaN`/`Infinity`, негатив, `end < start`, переполнение, часы раньше старта, дедупликацию с `id` и без, одинаковые длительности с разными `id`, дубли активных сессий, краш-восстановление, сохранение между активациями, пересекающиеся окна и конкурентную запись.
+Tests cover formats, units, empty and corrupted history, `NaN`/`Infinity`, negative values, `end < start`, overflow, clocks going backwards, deduplication with and without `id`, equal durations with different `id`s, duplicate active sessions, crash recovery, persistence across activations, overlapping windows and concurrent writes.
 
-Для визуальной проверки тем:
+To preview themes visually:
 
 ```powershell
 npm run compile
 node scripts/theme-preview.js
 ```
 
-Скрипт создаёт в `.preview/` страницы для светлой, тёмной и high-contrast тем, а также узкие русскоязычные превью с пустым состоянием.
+The script writes light, dark and high-contrast pages into `.preview/`, plus narrow Russian empty-state previews.
 
-## Лицензия
+## License
 
-MIT — см. файл `LICENSE`.
+MIT — see the `LICENSE` file.
