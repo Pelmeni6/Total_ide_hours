@@ -1,0 +1,9 @@
+{
+    "displayName": "Time in IDE",
+    "description": "Local time tracker for VS Code: total time in IDE, completed sessions and the live session. No network, no telemetry.",
+    "container.title": "Time in IDE",
+    "view.title": "Time in IDE",
+    "command.category": "Time in IDE",
+    "command.openPanel.title": "Open Time in IDE Panel",
+    "capabilities.virtualWorkspaces.description": "Time in IDE keeps its history in local global storage, which is not available in virtual workspaces."
+}
