@@ -1,6 +1,6 @@
 {
     "displayName": "Time in IDE",
-    "description": "Tracks the total time spent in VS Code: completed sessions, the live session, and how many sessions there were. All data stays local.",
+    "description": "Local time tracker for VS Code: total time in IDE, completed sessions and the live session. No network, no telemetry.",
     "container.title": "Time in IDE",
     "view.title": "Time in IDE",
     "command.category": "Time in IDE",

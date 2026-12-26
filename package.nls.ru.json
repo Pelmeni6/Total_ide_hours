@@ -1,6 +1,6 @@
 {
     "displayName": "Time in IDE",
-    "description": "Считает общее время, проведённое в VS Code: завершённые сессии, текущую сессию и их количество. Все данные остаются локально.",
+    "description": "Локальный учёт времени в VS Code: общее время, завершённые сессии и текущая сессия. Без сети и телеметрии.",
     "container.title": "Time in IDE",
     "view.title": "Time in IDE",
     "command.category": "Time in IDE",
