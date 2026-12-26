@@ -2,6 +2,8 @@
 
 **Local time tracking for VS Code.** Total time in the IDE, completed sessions, the current live session and their counts — with no network, telemetry or cloud.
 
+Source code: [github.com/Pelmeni6/Total_ide_hours](https://github.com/Pelmeni6/Total_ide_hours) · Issues: [github.com/Pelmeni6/Total_ide_hours/issues](https://github.com/Pelmeni6/Total_ide_hours/issues)
+
 ## Features
 
 - **Total time in IDE** — a large total-time counter in the Activity Bar panel.
