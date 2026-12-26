@@ -1,0 +1,13 @@
+{
+    "Total time in IDE": "Общее время в IDE",
+    "Completed": "Завершённые",
+    "This session": "Эта сессия",
+    "Current window": "Текущее окно",
+    "How time is counted": "Как считается время",
+    "Time between launches is not counted. If several windows are open at once, overlapping time is counted once.": "Время между запусками не учитывается. Если открыто несколько окон одновременно, пересекающееся время считается один раз.",
+    "Stored locally on this device": "Хранится локально на этом устройстве",
+    "Live": "Активно",
+    "Inactive": "Не активно",
+    "Time in IDE": "Time in IDE",
+    "Time in IDE — Total: {0}, Completed: {1}, This session: {2}": "Time in IDE — всего: {0}, завершено: {1}, эта сессия: {2}"
+}

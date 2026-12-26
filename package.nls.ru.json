@@ -1,0 +1,9 @@
+{
+    "displayName": "Time in IDE",
+    "description": "Считает общее время, проведённое в VS Code: завершённые сессии, текущую сессию и их количество. Все данные остаются локально.",
+    "container.title": "Time in IDE",
+    "view.title": "Time in IDE",
+    "command.category": "Time in IDE",
+    "command.openPanel.title": "Открыть панель Time in IDE",
+    "capabilities.virtualWorkspaces.description": "Time in IDE хранит историю в локальном глобальном хранилище, которое недоступно в виртуальных рабочих областях."
+}

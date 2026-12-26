@@ -1,0 +1,13 @@
+{
+    "Total time in IDE": "Total time in IDE",
+    "Completed": "Completed",
+    "This session": "This session",
+    "Current window": "Current window",
+    "How time is counted": "How time is counted",
+    "Time between launches is not counted. If several windows are open at once, overlapping time is counted once.": "Time between launches is not counted. If several windows are open at once, overlapping time is counted once.",
+    "Stored locally on this device": "Stored locally on this device",
+    "Live": "Live",
+    "Inactive": "Inactive",
+    "Time in IDE": "Time in IDE",
+    "Time in IDE — Total: {0}, Completed: {1}, This session: {2}": "Time in IDE — Total: {0}, Completed: {1}, This session: {2}"
+}

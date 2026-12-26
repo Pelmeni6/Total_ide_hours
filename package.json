@@ -1,0 +1,78 @@
+{
+    "name": "total-ide-hours",
+    "displayName": "%displayName%",
+    "description": "%description%",
+    "version": "0.1.0",
+    "publisher": "local",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "time",
+        "tracking",
+        "productivity",
+        "ide",
+        "hours"
+    ],
+    "main": "./out/src/extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": true
+        },
+        "virtualWorkspaces": {
+            "supported": false,
+            "description": "%capabilities.virtualWorkspaces.description%"
+        }
+    },
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "timeInIde",
+                    "title": "%container.title%",
+                    "icon": "media/activity-icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "timeInIde": [
+                {
+                    "id": "timeInIde.view",
+                    "name": "%view.title%",
+                    "type": "webview",
+                    "contextualTitle": "%container.title%"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "totalIdeHours.openPanel",
+                "title": "%command.openPanel.title%",
+                "category": "%command.category%"
+            }
+        ]
+    },
+    "l10n": "./l10n",
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "test": "npm run compile && node --test out/test/model.test.js out/test/store.test.js out/test/webview.test.js",
+        "test:integration": "npm run compile && node out/test/integration/runTests.js",
+        "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository",
+        "vscode:prepublish": "npm run compile"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.0",
+        "@types/vscode": "^1.90.0",
+        "@vscode/test-electron": "^2.4.1",
+        "@vscode/vsce": "^3.2.1",
+        "typescript": "^5.7.2"
+    }
+}
