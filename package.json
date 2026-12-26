@@ -74,6 +74,7 @@
         "test": "npm run compile && node --test out/test/model.test.js out/test/store.test.js out/test/webview.test.js",
         "test:integration": "npm run compile && node out/test/integration/runTests.js",
         "package": "npm run compile && vsce package --no-dependencies",
+        "publish:ovsx": "ovsx publish ./total-ide-hours-0.1.0.vsix",
         "vscode:prepublish": "npm run compile"
     },
     "devDependencies": {
@@ -81,6 +82,7 @@
         "@types/vscode": "^1.90.0",
         "@vscode/test-electron": "^2.4.1",
         "@vscode/vsce": "^3.2.1",
+        "ovsx": "^1.5.0",
         "typescript": "^5.7.2"
     }
 }

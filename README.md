@@ -28,6 +28,16 @@ code --install-extension Pelmeni6.total-ide-hours
 
 Extension page: [marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours](https://marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours).
 
+### From Open VSX (VSCodium, Cursor, Gitpod, etc.)
+
+This extension is also compatible with VSCodium and other VS Code forks. Find **Time in IDE** on [Open VSX](https://open-vsx.org/extension/Pelmeni6/total-ide-hours) or install it with:
+
+```powershell
+codium --install-extension Pelmeni6.total-ide-hours
+```
+
+You can also install the VSIX file manually in any VS Code-compatible editor.
+
 ### From a VSIX file
 
 Ready-to-install file: `total-ide-hours-0.1.0.vsix`.
@@ -95,6 +105,7 @@ All data lives in `context.globalStorageUri` — the extension's global storage 
 - **Windows:** `%APPDATA%\Code\User\globalStorage\Pelmeni6.total-ide-hours\`
 - **Linux:** `~/.config/Code/User/globalStorage/Pelmeni6.total-ide-hours/`
 - **macOS:** `~/Library/Application Support/Code/User/globalStorage/Pelmeni6.total-ide-hours/`
+- **VSCodium:** same layout under `%APPDATA%\VSCodium\`, `~/.config/VSCodium/` or `~/Library/Application Support/VSCodium/`
 
 ```text
 Pelmeni6.total-ide-hours/
@@ -128,6 +139,7 @@ Pelmeni6.total-ide-hours/
 | `npm test` | Compile and run unit tests (`node --test`) |
 | `npm run test:integration` | Integration test in VS Code via `@vscode/test-electron` |
 | `npm run package` | Build the VSIX (`vsce package --no-dependencies`) |
+| `npm run publish:ovsx` | Publish the built VSIX to Open VSX (`OVSX_PAT` env var) |
 
 Project layout:
 
