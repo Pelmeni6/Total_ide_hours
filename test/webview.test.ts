@@ -308,6 +308,24 @@ describe("webview assets and manifest", () => {
         await fs.access(path.join(ROOT, manifest.main));
     });
 
+    it("provides Marketplace metadata and a 128x128 png icon", async () => {
+        const manifest = JSON.parse(await fs.readFile(path.join(ROOT, "package.json"), "utf8")) as {
+            publisher: string;
+            icon: string;
+            license: string;
+            repository: { url: string };
+        };
+        assert.equal(typeof manifest.publisher, "string");
+        assert.ok(manifest.publisher.length > 0);
+        assert.notEqual(manifest.publisher, "local", "set a real Marketplace publisher id before publishing");
+        assert.equal(manifest.license, "MIT");
+        assert.ok(manifest.repository.url.includes("github.com"));
+        const png = await fs.readFile(path.join(ROOT, manifest.icon));
+        assert.deepEqual(Array.from(png.subarray(0, 8)), [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+        assert.equal(png.readUInt32BE(16), 128);
+        assert.equal(png.readUInt32BE(20), 128);
+    });
+
     it("keeps English and Russian manifest and runtime localization keys in sync", async () => {
         const packageJson = await fs.readFile(path.join(ROOT, "package.json"), "utf8");
         const placeholders = Array.from(packageJson.matchAll(/%([^%"]+)%/g), (match) => match[1]);

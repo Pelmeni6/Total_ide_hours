@@ -32,7 +32,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 export async function run(): Promise<void> {
-    const extension = vscode.extensions.getExtension<Api>("local.total-ide-hours");
+    const extension = vscode.extensions.getExtension<Api>("Pelmeni6.total-ide-hours");
     assert.ok(extension, "Time in IDE extension should be installed in the test host");
     const api = await extension.activate();
     assert.ok(api, "activate() should expose the API");
