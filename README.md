@@ -16,6 +16,18 @@
 
 ## Установка
 
+### Из VS Code Marketplace
+
+Найдите расширение **Time in IDE** на вкладке Extensions или установите из командной строки:
+
+```powershell
+code --install-extension Pelmeni6.total-ide-hours
+```
+
+Страница расширения: [marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours](https://marketplace.visualstudio.com/items?itemName=Pelmeni6.total-ide-hours).
+
+### Из файла VSIX
+
 Готовый файл: `total-ide-hours-0.1.0.vsix`.
 
 ```powershell
@@ -78,12 +90,12 @@ npm run package
 
 Все данные лежат в `context.globalStorageUri` — глобальной папке расширения:
 
-- **Windows:** `%APPDATA%\Code\User\globalStorage\local.total-ide-hours\`
-- **Linux:** `~/.config/Code/User/globalStorage/local.total-ide-hours/`
-- **macOS:** `~/Library/Application Support/Code/User/globalStorage/local.total-ide-hours/`
+- **Windows:** `%APPDATA%\Code\User\globalStorage\Pelmeni6.total-ide-hours\`
+- **Linux:** `~/.config/Code/User/globalStorage/Pelmeni6.total-ide-hours/`
+- **macOS:** `~/Library/Application Support/Code/User/globalStorage/Pelmeni6.total-ide-hours/`
 
 ```text
-local.total-ide-hours/
+Pelmeni6.total-ide-hours/
 ├── history.json          # завершённые сессии: { version, sessions: [{ id, startedAt, lastSeenAt }] }
 ├── active/
 │   └── <session-id>.json # живая сессия окна: { id, startedAt, lastSeenAt, pid }
@@ -94,7 +106,7 @@ local.total-ide-hours/
 - Файлы заменяются атомарно через временный файл и `rename`.
 - Повреждённый `history.json` не ломает расширение: перед перезаписью сохраняется резервная копия `history.corrupt-*.json`.
 - Битые элементы истории отбрасываются; дубликаты с `id` объединяются по `id`, записи без `id` — по сигнатуре `start|end|explicitMs`.
-- Для ручного сброса статистики закройте все окна VS Code и удалите папку `local.total-ide-hours`.
+- Для ручного сброса статистики закройте все окна VS Code и удалите папку `Pelmeni6.total-ide-hours`.
 
 ## Ограничения
 
